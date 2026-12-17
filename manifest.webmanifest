@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Physics Lab",
+  "short_name": "Physics Lab",
+  "description": "Explore physics through interactive experiments.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1120",
+  "theme_color": "#0a1120",
+  "icons": [
+    {
+      "src": "physics-lab-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "physics-lab-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
