@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physics Lab</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="physics-lab-icon.png">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a1120;
+      color: #edf3ff;
+      font: 16px system-ui, sans-serif;
+    }
+    #unity-container, #unity-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #unity-canvas { display: block; }
+    #unity-loading-container {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 12px;
+      text-align: center;
+      pointer-events: none;
+    }
+    #unity-loading-container[hidden] { display: none; }
+    #unity-warning {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 24px);
+    }
+    #unity-warning > div {
+      padding: 12px;
+      background: #26344d;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main id="unity-container">
+    <canvas id="unity-canvas" tabindex="-1" aria-label="Physics Lab"></canvas>
+    <div id="unity-loading-container">
+      <span id="loading-text" role="status">Loading Physics Lab…</span>
+      <progress id="unity-progress" max="1" value="0" aria-label="Loading progress"></progress>
+    </div>
+    <div id="unity-warning" role="status"></div>
+  </main>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("unity-loading-container");
+    const progress = document.getElementById("unity-progress");
+    const warning = document.getElementById("unity-warning");
+    const build = "Build/";
+    const config = {
+      dataUrl: build + "WebGL.data",
+      frameworkUrl: build + "WebGL.framework.js",
+      codeUrl: build + "WebGL.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      fullscreenElementID: "unity-container",
+      companyName: "DefaultCompany",
+      productName: "Physics",
+      productVersion: "0.1.0",
+      showBanner(message, type) {
+        const notice = document.createElement("div");
+        notice.textContent = message;
+        warning.appendChild(notice);
+        if (type !== "error") setTimeout(() => notice.remove(), 5000);
+      }
+    };
+
+    function showLoadError(error) {
+      console.error(error);
+      progress.hidden = true;
+      document.getElementById("loading-text").textContent = "Physics Lab could not load.";
+    }
+
+    const loader = document.createElement("script");
+    loader.src = build + "WebGL.loader.js";
+    loader.onerror = showLoadError;
+    loader.onload = () => {
+      createUnityInstance(canvas, config, value => { progress.value = value; })
+        .then(() => { loading.hidden = true; })
+        .catch(showLoadError);
+    };
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>
